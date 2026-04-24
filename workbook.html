@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>初中数学错题宝 - 错题本</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+<style>
+        body { background-color: #f3f4f6; }
+        .app-container { width: 375px; height: 812px; margin: 20px auto; background: #f8fafc; position: relative; overflow: hidden; border: 8px solid #333; border-radius: 36px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+        .main-content { height: calc(812px - 80px); overflow-y: auto; padding-top: 56px; }
+        .main-content::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body>
+<div class="app-container">
+<!-- 顶部标题 -->
+<div class="absolute top-10 left-0 w-full px-5 py-4 flex items-center justify-between z-20 bg-f8fafc/80 backdrop-blur-md">
+<h1 class="text-base font-black text-gray-800">错题本仓库</h1>
+<iconify-icon class="text-xl text-blue-600" icon="mdi:filter-variant"></iconify-icon>
+</div>
+<div class="main-content px-5 pb-10">
+<!-- 搜索 -->
+<div class="bg-white rounded-xl shadow-sm border border-gray-100 flex items-center px-3 py-2 mt-4 mb-6">
+<iconify-icon class="text-gray-400 mr-2" icon="mdi:magnify"></iconify-icon>
+<input class="text-xs bg-transparent focus:outline-none w-full" placeholder="搜索题目关键词..." type="text"/>
+</div>
+<!-- 章节列表 -->
+<div class="space-y-4">
+<a href="cuotibao.html" class="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center">
+<iconify-icon class="text-blue-600 text-xl" icon="mdi:math-compass"></iconify-icon>
+</div>
+<div>
+<p class="text-sm font-bold text-gray-800">第一章：一元二次方程</p>
+<p class="text-[10px] text-gray-400">已录入 15 题 · 掌握率 60%</p>
+</div>
+</div>
+<iconify-icon class="text-gray-300" icon="mdi:chevron-right"></iconify-icon>
+</a>
+<a href="cuotibao.html" class="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 bg-indigo-50 rounded-xl flex items-center justify-center">
+<iconify-icon class="text-indigo-600 text-xl" icon="mdi:chart-bell-curve"></iconify-icon>
+</div>
+<div>
+<p class="text-sm font-bold text-gray-800">第二章：二次函数</p>
+<p class="text-[10px] text-gray-400">已录入 22 题 · 掌握率 45%</p>
+</div>
+</div>
+<iconify-icon class="text-gray-300" icon="mdi:chevron-right"></iconify-icon>
+</a>
+<a href="cuotibao.html" class="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 bg-purple-50 rounded-xl flex items-center justify-center">
+<iconify-icon class="text-purple-600 text-xl" icon="mdi:shape-outline"></iconify-icon>
+</div>
+<div>
+<p class="text-sm font-bold text-gray-800">第三章：旋转与对称</p>
+<p class="text-[10px] text-gray-400">已录入 8 题 · 掌握率 90%</p>
+</div>
+</div>
+<iconify-icon class="text-gray-300" icon="mdi:chevron-right"></iconify-icon>
+</a>
+<div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm flex items-center justify-between opacity-70">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 bg-gray-50 rounded-xl flex items-center justify-center">
+<iconify-icon class="text-gray-400 text-xl" icon="mdi:dots-horizontal"></iconify-icon>
+</div>
+<div>
+<p class="text-sm font-bold text-gray-800">更多章节...</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 底部导航栏 -->
+<div class="absolute bottom-0 left-0 w-full h-[80px] bg-white border-t border-gray-100 flex items-center justify-around px-2 pb-6">
+<a class="flex flex-col items-center space-y-1 text-gray-400" href="index.html">
+<iconify-icon class="text-2xl" icon="mdi:home"></iconify-icon>
+<span class="text-[10px] font-medium">首页</span>
+<div class="w-4 h-1 bg-transparent rounded-full mt-1"></div>
+</a>
+<a class="flex flex-col items-center space-y-1 text-blue-600" href="workbook.html">
+<iconify-icon class="text-2xl" icon="mdi:notebook-outline"></iconify-icon>
+<span class="text-[10px] font-bold">错题本</span>
+<div class="w-4 h-1 bg-blue-600 rounded-full mt-1"></div>
+</a>
+<a class="flex flex-col items-center space-y-1 text-gray-400" href="report.html">
+<iconify-icon class="text-2xl" icon="mdi:chart-bar"></iconify-icon>
+<span class="text-[10px] font-medium">学情报告</span>
+<div class="w-4 h-1 bg-transparent rounded-full mt-1"></div>
+</a>
+<a class="flex flex-col items-center space-y-1 text-gray-400" href="classroom.html">
+<iconify-icon class="text-2xl" icon="mdi:human-male-board"></iconify-icon>
+<span class="text-[10px] font-medium">老梦课堂</span>
+<div class="w-4 h-1 bg-transparent rounded-full mt-1"></div>
+</a>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>搜题 - 初中数学错题宝</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+<style>
+    body { background-color: #f3f4f6; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    .app-container { width: 375px; height: 812px; margin: 20px auto; position: relative; overflow: hidden; border: 8px solid #333; border-radius: 36px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); display: flex; flex-direction: column; background: #ffffff; }
+    .blue-gradient { background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%); }
+
+    /* 取景框区域背景：模拟摄像头预览的蓝白色调 */
+    .viewfinder-area {
+        flex: 1;
+        background: linear-gradient(160deg, #ccdaf0 0%, #ddeaf8 40%, #c8d8ec 100%);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* 取景框主框 */
+    .viewfinder-box {
+        width: 295px;
+        height: 210px;
+        position: relative;
+        border: 1.5px solid rgba(255, 255, 255, 0.6);
+        border-radius: 4px;
+        z-index: 2;
+    }
+
+    /* L 形角标 */
+    .corner { position: absolute; width: 22px; height: 22px; }
+    .corner-tl { top: -2px; left: -2px; border-top: 3px solid #ffffff; border-left: 3px solid #ffffff; border-radius: 3px 0 0 0; }
+    .corner-tr { top: -2px; right: -2px; border-top: 3px solid #ffffff; border-right: 3px solid #ffffff; border-radius: 0 3px 0 0; }
+    .corner-bl { bottom: -2px; left: -2px; border-bottom: 3px solid #ffffff; border-left: 3px solid #ffffff; border-radius: 0 0 0 3px; }
+    .corner-br { bottom: -2px; right: -2px; border-bottom: 3px solid #ffffff; border-right: 3px solid #ffffff; border-radius: 0 0 3px 0; }
+
+    /* 扫描线动画 */
+    @keyframes scan {
+        0%   { top: 6px; opacity: 1; }
+        50%  { top: calc(100% - 6px); opacity: 0.5; }
+        100% { top: 6px; opacity: 1; }
+    }
+    .scan-line {
+        position: absolute;
+        left: 6px; right: 6px;
+        height: 1.5px;
+        background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.9) 40%, rgba(147,197,253,0.9) 60%, transparent 100%);
+        animation: scan 2.8s ease-in-out infinite;
+        border-radius: 2px;
+    }
+
+    /* 快门按钮 */
+    .shutter-btn {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: white;
+        border: 3px solid #d1d5db;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 20px rgba(37, 99, 235, 0.25);
+        transition: transform 0.1s;
+    }
+    .shutter-btn:active { transform: scale(0.93); }
+    .shutter-inner {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+    }
+</style>
+</head>
+<body>
+<div class="app-container">
+
+    <!-- ── 顶部栏（原样保留）── -->
+    <div class="px-5 py-4 flex justify-between items-center bg-white/80 backdrop-blur-md border-b border-gray-100 z-10" style="border-radius: 34px 34px 0 0;">
+        <a class="flex items-center text-gray-600 space-x-1" href="index.html">
+            <iconify-icon class="text-2xl" icon="mdi:chevron-left"></iconify-icon>
+            <span class="text-base font-medium">返回</span>
+        </a>
+        <div class="flex items-center space-x-4">
+            <button class="text-gray-600 text-[14px] font-bold flex items-center">
+                <iconify-icon class="mr-1 text-sm" icon="mdi:history"></iconify-icon>
+                历史搜题
+            </button>
+            <button class="text-blue-500 text-[14px] font-bold border border-blue-200 px-2.5 py-1 rounded-lg bg-blue-50">
+                拍照示例
+            </button>
+        </div>
+    </div>
+
+    <!-- ── 取景框区域 ── -->
+    <div class="viewfinder-area">
+
+        <!-- 取景框本体 -->
+        <div class="viewfinder-box">
+            <div class="corner corner-tl"></div>
+            <div class="corner corner-tr"></div>
+            <div class="corner corner-bl"></div>
+            <div class="corner corner-br"></div>
+            <div class="scan-line"></div>
+            <!-- 提示文字 -->
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;">
+                <p style="color:rgba(255,255,255,0.95);font-size:15px;font-weight:600;text-shadow:0 1px 4px rgba(30,80,160,0.4);letter-spacing:0.5px;">
+                    请将题目放入框内拍摄
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ── 底部控制栏 ── -->
+    <div style="background:white;border-top:1px solid #e5e7eb;border-radius:0 0 34px 34px;padding:18px 32px 24px;display:flex;align-items:center;justify-content:space-between;">
+
+        <!-- 相册图标 -->
+        <button style="width:48px;height:48px;border-radius:12px;background:#f3f4f6;border:1.5px solid #e5e7eb;display:flex;align-items:center;justify-content:center;">
+            <iconify-icon style="font-size:24px;color:#6b7280;" icon="mdi:image-multiple-outline"></iconify-icon>
+        </button>
+
+        <!-- 蓝色圆形快门按钮 -->
+        <a href="ai_analysis.html" class="shutter-btn">
+            <div class="shutter-inner blue-gradient"></div>
+        </a>
+
+        <!-- 右侧占位（保持按钮居中） -->
+        <div style="width:48px;height:48px;"></div>
+
+    </div>
+
+</div>
+</body>
+</html>

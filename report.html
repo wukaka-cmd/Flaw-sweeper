@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>初中数学错题宝 - 学情报告</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/echarts.min.5.4.3.js"></script>
+<style>
+        body { background-color: #f3f4f6; }
+        .app-container { width: 375px; height: 812px; margin: 20px auto; background: #f8fafc; position: relative; overflow: hidden; border: 8px solid #333; border-radius: 36px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+        .main-content { height: calc(812px - 80px); overflow-y: auto; padding-top: 10px; }
+        .main-content::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body>
+<div class="app-container">
+<div class="main-content">
+<div class="px-5 pt-10 pb-4">
+<h1 class="text-xl font-black text-gray-800">学情报告</h1>
+<p class="text-xs text-gray-400 mt-1">数据统计截止：2026年4月19日</p>
+</div>
+<!-- 核心数据指标 -->
+<div class="px-5 mb-6">
+<div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 grid grid-cols-2 gap-4">
+<div class="border-r border-gray-50 pr-4">
+<p class="text-[10px] text-gray-400 mb-1">平均正确率</p>
+<p class="text-2xl font-black text-blue-600">78.5%</p>
+<p class="text-[9px] text-green-500 flex items-center mt-1">
+<iconify-icon class="mr-1" icon="mdi:trending-up"></iconify-icon> 较上周 +4.2%
+                        </p>
+</div>
+<div class="pl-2">
+<p class="text-[10px] text-gray-400 mb-1">本周错题录入</p>
+<p class="text-2xl font-black text-gray-800">18 <span class="text-xs">题</span></p>
+<p class="text-[9px] text-red-500 flex items-center mt-1">
+<iconify-icon class="mr-1" icon="mdi:trending-up"></iconify-icon> 较上周 +2题
+                        </p>
+</div>
+</div>
+</div>
+<!-- 雷达图展示能力分布 -->
+<div class="px-5 mb-6">
+<div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100">
+<h3 class="text-sm font-black text-gray-800 mb-4">知识点雷达分布</h3>
+<div class="w-full h-56" id="radarChart"></div>
+</div>
+</div>
+<!-- AI 分析入口 -->
+<div class="px-5 mb-6">
+<a class="bg-blue-600 rounded-2xl p-4 flex items-center justify-between shadow-lg shadow-blue-100" href="ai_analysis.html">
+<div class="flex items-center space-x-3">
+<div class="bg-white/20 p-2 rounded-xl">
+<iconify-icon class="text-white text-xl" icon="mdi:robot-confused"></iconify-icon>
+</div>
+<div>
+<p class="text-white text-sm font-bold">AI 智能诊断报告</p>
+<p class="text-white/70 text-[10px]">点击查看详细薄弱知识点分析</p>
+</div>
+</div>
+<iconify-icon class="text-white text-xl" icon="mdi:chevron-right"></iconify-icon>
+</a>
+</div>
+<!-- 薄弱环节 -->
+<div class="px-5 mb-10">
+<h3 class="text-sm font-black text-gray-800 mb-4">亟待提升</h3>
+<div class="space-y-3">
+<div class="bg-white p-3 rounded-2xl border border-gray-100 flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="w-2 h-2 rounded-full bg-red-500"></div>
+<span class="text-xs font-bold text-gray-700">函数图象解析</span>
+</div>
+<span class="text-[10px] font-bold text-red-500 bg-red-50 px-2 py-0.5 rounded">错误率 65%</span>
+</div>
+<div class="bg-white p-3 rounded-2xl border border-gray-100 flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="w-2 h-2 rounded-full bg-amber-500"></div>
+<span class="text-xs font-bold text-gray-700">相似三角形证明</span>
+</div>
+<span class="text-[10px] font-bold text-amber-500 bg-amber-50 px-2 py-0.5 rounded">错误率 42%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 底部导航栏 -->
+<div class="absolute bottom-0 left-0 w-full h-[80px] bg-white border-t border-gray-100 flex items-center justify-around px-2 pb-6">
+<a class="flex flex-col items-center space-y-1 text-gray-400" href="index.html">
+<iconify-icon class="text-2xl" icon="mdi:home"></iconify-icon>
+<span class="text-[10px] font-medium">首页</span>
+<div class="w-4 h-1 bg-transparent rounded-full mt-1"></div>
+</a>
+<a class="flex flex-col items-center space-y-1 text-gray-400" href="workbook.html">
+<iconify-icon class="text-2xl" icon="mdi:notebook-outline"></iconify-icon>
+<span class="text-[10px] font-medium">错题本</span>
+<div class="w-4 h-1 bg-transparent rounded-full mt-1"></div>
+</a>
+<a class="flex flex-col items-center space-y-1 text-blue-600" href="report.html">
+<iconify-icon class="text-2xl" icon="mdi:chart-bar"></iconify-icon>
+<span class="text-[10px] font-bold">学情报告</span>
+<div class="w-4 h-1 bg-blue-600 rounded-full mt-1"></div>
+</a>
+<a class="flex flex-col items-center space-y-1 text-gray-400" href="classroom.html">
+<iconify-icon class="text-2xl" icon="mdi:human-male-board"></iconify-icon>
+<span class="text-[10px] font-medium">老梦课堂</span>
+<div class="w-4 h-1 bg-transparent rounded-full mt-1"></div>
+</a>
+</div>
+</div>
+<script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var chartDom = document.getElementById('radarChart');
+            var myChart = echarts.init(chartDom);
+            var option = {
+                radar: {
+                    indicator: [
+                        { name: '几何', max: 100 },
+                        { name: '代数', max: 100 },
+                        { name: '函数', max: 100 },
+                        { name: '概率', max: 100 },
+                        { name: '统计', max: 100 }
+                    ],
+                    shape: 'circle',
+                    splitNumber: 4,
+                    axisName: { color: '#94a3b8', fontSize: 10 },
+                    splitLine: { lineStyle: { color: '#f1f5f9' } },
+                    splitArea: { areaStyle: { color: ['#fff', '#f8fafc'] } }
+                },
+                series: [{
+                    type: 'radar',
+                    data: [{
+                        value: [85, 90, 45, 95, 80],
+                        name: '我的水平',
+                        areaStyle: { color: 'rgba(37, 99, 235, 0.2)' },
+                        lineStyle: { color: '#2563eb', width: 2 },
+                        itemStyle: { color: '#2563eb' }
+                    }]
+                }]
+            };
+            myChart.setOption(option);
+        });
+    </script>
+</body>
+</html>

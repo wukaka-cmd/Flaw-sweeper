@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>初中数学错题宝 - 待复练</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+<style>
+        body { background-color: #f3f4f6; }
+        .app-container { width: 375px; height: 812px; margin: 20px auto; background: #f8fafc; position: relative; overflow: hidden; border: 8px solid #333; border-radius: 36px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+        .main-content { height: calc(812px - 80px); overflow-y: auto; padding-top: 100px; }
+        .main-content::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body>
+<div class="app-container">
+<!-- 顶部返回 -->
+<div class="absolute top-10 left-0 w-full px-5 py-4 flex items-center z-20 bg-f8fafc/80 backdrop-blur-md">
+<a class="p-2 -ml-2" href="index.html">
+<iconify-icon class="text-2xl text-gray-800" icon="mdi:chevron-left"></iconify-icon>
+</a>
+<h1 class="text-base font-black text-gray-800 flex-1 text-center pr-8">待复练列表</h1>
+</div>
+<div class="main-content px-5 pb-10">
+<!-- 统计汇总 -->
+<div class="bg-blue-600 rounded-2xl p-4 mt-4 mb-6 shadow-lg shadow-blue-100 text-white flex justify-between items-center">
+<p class="text-sm font-semibold opacity-90">仍需巩固加强</p>
+<p class="text-3xl font-black tracking-tight">12<span class="text-base font-semibold ml-1">题</span></p>
+</div>
+<!-- 列表项 -->
+<div class="space-y-4">
+<!-- 题目卡片 1 -->
+<div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm">
+<div class="flex justify-between items-start mb-3">
+<span class="text-[10px] bg-red-100 text-red-600 px-2 py-0.5 rounded font-bold">高频错误</span>
+<div class="flex text-amber-400">
+<iconify-icon icon="mdi:star"></iconify-icon>
+<iconify-icon icon="mdi:star"></iconify-icon>
+<iconify-icon icon="mdi:star"></iconify-icon>
+<iconify-icon icon="mdi:star-outline"></iconify-icon>
+<iconify-icon icon="mdi:star-outline"></iconify-icon>
+</div>
+</div>
+<div class="w-full h-24 bg-gray-50 rounded-xl mb-3 flex items-center justify-center border border-dashed border-gray-200">
+<img alt="Math" class="max-h-full" src="https://modao.cc/agent-py/media/generated_images/2026-04-19/ed5f352058fe4d8aa040fbf6e34f4018.jpg"/>
+</div>
+<p class="text-xs text-gray-700 font-bold mb-3">几何证明：利用勾股定理逆定理判定直角三角形...</p>
+<div class="flex justify-between items-center border-t border-gray-50 pt-3">
+<span class="text-[10px] text-gray-400 italic">3天前录入</span>
+<div class="flex space-x-2">
+<button class="text-[10px] font-bold text-gray-500 bg-gray-100 px-3 py-1.5 rounded-lg">查看解析</button>
+<button class="text-[10px] font-bold text-white bg-blue-600 px-3 py-1.5 rounded-lg">现在复练</button>
+</div>
+</div>
+</div>
+<!-- 题目卡片 2 -->
+<div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm">
+<div class="flex justify-between items-start mb-3">
+<span class="text-[10px] bg-blue-100 text-blue-600 px-2 py-0.5 rounded font-bold">基本概念</span>
+<div class="flex text-amber-400">
+<iconify-icon icon="mdi:star"></iconify-icon>
+<iconify-icon icon="mdi:star"></iconify-icon>
+<iconify-icon icon="mdi:star-outline"></iconify-icon>
+<iconify-icon icon="mdi:star-outline"></iconify-icon>
+<iconify-icon icon="mdi:star-outline"></iconify-icon>
+</div>
+</div>
+<div class="w-full h-24 bg-gray-50 rounded-xl mb-3 flex items-center justify-center border border-dashed border-gray-200">
+<img alt="Math" class="max-h-full" src="https://modao.cc/agent-py/media/generated_images/2026-04-19/ed5f352058fe4d8aa040fbf6e34f4018.jpg"/>
+</div>
+<p class="text-xs text-gray-700 font-bold mb-3">代数运算：分式的乘除法则及其化简步骤...</p>
+<div class="flex justify-between items-center border-t border-gray-50 pt-3">
+<span class="text-[10px] text-gray-400 italic">1周前录入</span>
+<div class="flex space-x-2">
+<button class="text-[10px] font-bold text-gray-500 bg-gray-100 px-3 py-1.5 rounded-lg">查看解析</button>
+<button class="text-[10px] font-bold text-white bg-blue-600 px-3 py-1.5 rounded-lg">现在复练</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 底部导航栏 -->
+<div class="absolute bottom-0 left-0 w-full h-[80px] bg-white border-t border-gray-100 flex items-center justify-around px-2 pb-6">
+<a class="flex flex-col items-center space-y-1 text-gray-400" href="index.html">
+<iconify-icon class="text-2xl" icon="mdi:home"></iconify-icon>
+<span class="text-[10px] font-medium">首页</span>
+<div class="w-4 h-1 bg-transparent rounded-full mt-1"></div>
+</a>
+<a class="flex flex-col items-center space-y-1 text-gray-400" href="workbook.html">
+<iconify-icon class="text-2xl" icon="mdi:notebook-outline"></iconify-icon>
+<span class="text-[10px] font-medium">错题本</span>
+<div class="w-4 h-1 bg-transparent rounded-full mt-1"></div>
+</a>
+<a class="flex flex-col items-center space-y-1 text-gray-400" href="report.html">
+<iconify-icon class="text-2xl" icon="mdi:chart-bar"></iconify-icon>
+<span class="text-[10px] font-medium">学情报告</span>
+<div class="w-4 h-1 bg-transparent rounded-full mt-1"></div>
+</a>
+<a class="flex flex-col items-center space-y-1 text-gray-400" href="classroom.html">
+<iconify-icon class="text-2xl" icon="mdi:human-male-board"></iconify-icon>
+<span class="text-[10px] font-medium">老梦课堂</span>
+<div class="w-4 h-1 bg-transparent rounded-full mt-1"></div>
+</a>
+</div>
+</div>
+</body>
+</html>

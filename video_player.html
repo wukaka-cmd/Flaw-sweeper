@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>AI 一对一讲解</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background-color: #f3f4f6; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    .app-container { width: 375px; height: 812px; margin: 20px auto; background: #f8fafc; position: relative; overflow: hidden; border: 8px solid #333; border-radius: 36px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); display: flex; flex-direction: column; }
+
+    /* 顶部栏 */
+    .top-bar { flex-shrink: 0; height: 56px; background: white; border-bottom: 1px solid #e5e7eb; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-radius: 28px 28px 0 0; }
+    .back-btn { display: flex; align-items: center; gap: 4px; color: #2563eb; font-size: 14px; font-weight: 600; text-decoration: none; padding: 6px 0; }
+    .top-title { font-size: 15px; font-weight: 700; color: #1f2937; position: absolute; left: 50%; transform: translateX(-50%); }
+    .top-placeholder { width: 60px; }
+
+    /* 视频容器 */
+    .video-wrapper { flex-shrink: 0; width: 100%; background: #000; position: relative; }
+    .video-wrapper video { display: block; width: 100%; max-height: 240px; object-fit: contain; background: #000; }
+
+    /* 视频信息 */
+    .video-info { flex-shrink: 0; background: white; padding: 14px 16px 12px; border-bottom: 1px solid #f0f0f0; }
+    .video-title { font-size: 15px; font-weight: 700; color: #1f2937; margin-bottom: 6px; }
+    .video-meta { display: flex; align-items: center; gap: 10px; font-size: 12px; color: #9ca3af; }
+    .meta-tag { background: #eff6ff; color: #2563eb; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+
+    /* 无视频提示 */
+    .no-video-tip { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 32px 20px; background: #f8fafc; }
+    .no-video-tip .icon-wrap { width: 56px; height: 56px; background: #dbeafe; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .no-video-tip p { font-size: 13px; color: #6b7280; text-align: center; line-height: 1.6; }
+    .no-video-tip code { font-size: 11px; background: #f3f4f6; border: 1px solid #e5e7eb; padding: 2px 6px; border-radius: 4px; color: #374151; font-family: monospace; }
+
+    /* 滚动区域 */
+    .scroll-area { flex: 1; overflow-y: auto; padding: 14px 16px 20px; }
+    .scroll-area::-webkit-scrollbar { display: none; }
+    .section-card { background: white; border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    .section-card h3 { font-size: 13px; font-weight: 700; color: #1f2937; margin-bottom: 8px; }
+
+    /* 错因选择 */
+    .reason-option {
+        display: flex; align-items: center; gap: 10px;
+        padding: 11px 14px; border-radius: 10px;
+        border: 1.5px solid #e5e7eb; margin-bottom: 10px;
+        font-size: 13px; color: #374151; cursor: pointer;
+        transition: border-color .15s, background .15s;
+    }
+    .reason-option:last-child { margin-bottom: 0; }
+    .reason-option.selected { border-color: #2563eb; background: #eff6ff; color: #2563eb; }
+    .radio-dot {
+        width: 18px; height: 18px; border-radius: 50%;
+        border: 1.5px solid #d1d5db; flex-shrink: 0;
+        display: flex; align-items: center; justify-content: center;
+        transition: border-color .15s, background .15s;
+    }
+    .reason-option.selected .radio-dot { border-color: #2563eb; background: #2563eb; }
+    .radio-dot::after {
+        content: ''; width: 7px; height: 7px; border-radius: 50%; background: white;
+        display: none;
+    }
+    .reason-option.selected .radio-dot::after { display: block; }
+</style>
+</head>
+<body>
+<div class="app-container">
+
+    <!-- 顶部栏 -->
+    <div class="top-bar" style="position:relative;">
+        <a class="back-btn" href="ai_analysis.html">
+            <iconify-icon icon="mdi:chevron-left" style="font-size:22px;"></iconify-icon>
+            返回讲解页
+        </a>
+        <span class="top-title">AI 一对一讲解</span>
+        <div class="top-placeholder"></div>
+    </div>
+
+    <!-- 视频播放器 -->
+    <div class="video-wrapper" id="videoWrapper">
+        <video id="mainVideo" controls controlsList="nodownload" playsinline
+               style="width:100%;max-height:240px;background:#000;display:block;">
+            <source src="AI一对一·数学(1).mp4" type="video/mp4"/>
+        </video>
+        <!-- 视频加载失败时的提示（通过 JS 控制显示） -->
+        <div class="no-video-tip" id="noVideoTip">
+            <div class="icon-wrap">
+                <iconify-icon icon="mdi:video-off-outline" style="font-size:28px;color:#2563eb;"></iconify-icon>
+            </div>
+            <p>视频文件未找到，请将 MP4 放入同目录：</p>
+            <code>AI一对一·数学(1).mp4</code>
+        </div>
+    </div>
+
+    <!-- 视频标题与标签 -->
+    <div class="video-info">
+        <div class="video-title">平方差公式大题·巧用补差法 精讲</div>
+        <div class="video-meta">
+            <span class="meta-tag">因式相乘</span>
+            <span class="meta-tag">构造平方差</span>
+            <span>约 4 分钟</span>
+            <span>·</span>
+            <span>AI 一对一定制</span>
+        </div>
+    </div>
+
+    <!-- 可滚动区 -->
+    <div class="scroll-area">
+
+        <!-- 本题核心考点 -->
+        <div class="section-card">
+            <h3>💡 本题核心考点</h3>
+            <p style="font-size:12px;color:#6b7280;line-height:1.7;">
+                45° 角在矩形顶点处出现时，优先考虑将某条边旋转 90° 构造全等三角形，
+                利用旋转后的对称性将目标线段转化为已知量之和，再配合勾股定理求值。
+            </p>
+        </div>
+
+        <!-- 错因思考 -->
+        <div class="section-card">
+            <h3>🤔 错因思考</h3>
+            <div class="reason-option" onclick="selectReason(this)">
+                <div class="radio-dot"></div>
+                <span>粗心错：漏看条件/计算失误</span>
+            </div>
+            <div class="reason-option" onclick="selectReason(this)">
+                <div class="radio-dot"></div>
+                <span>知识错：概念或方法不熟练</span>
+            </div>
+            <p id="reason-tip" style="display:none;margin-top:8px;font-size:11px;color:#9ca3af;">已添加错因标签，在错题本中可编辑修改</p>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    var video = document.getElementById('mainVideo');
+    var tip   = document.getElementById('noVideoTip');
+
+    // 检测视频是否可加载
+    video.addEventListener('error', function() {
+        video.style.display = 'none';
+        tip.style.display   = 'flex';
+    });
+
+    // 错因选择
+    function selectReason(el) {
+        document.querySelectorAll('.reason-option').forEach(function(o) {
+            o.classList.remove('selected');
+        });
+        el.classList.add('selected');
+        document.getElementById('reason-tip').style.display = 'block';
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>AI讲解与错因分析</title>
+<style>
+        :root {
+            --primary-color: #1890ff;
+            --bg-color: #f7f8fa;
+            --text-main: #333;
+            --text-secondary: #666;
+            --text-light: #999;
+            --card-bg: #ffffff;
+            --border-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f3f4f6;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            width: 375px;
+            height: 812px;
+            background-color: var(--bg-color);
+            position: relative;
+            overflow: hidden;
+            border: 8px solid #333;
+            border-radius: 36px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        /* 顶部导航栏 */
+        .nav-bar {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 44px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            z-index: 100;
+            border-bottom: 1px solid #eee;
+        }
+
+        .nav-bar .back-icon {
+            font-size: 24px;
+            color: #333;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-bar .title {
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .nav-bar .share-icon {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        /* 内容容器 */
+        .content {
+            height: calc(812px - 114px); /* 812 - nav(44) - bottom(70) */
+            margin-top: 44px;
+            overflow-y: auto;
+            padding-bottom: 20px;
+            padding-left: 12px;
+            padding-right: 12px;
+        }
+        .content::-webkit-scrollbar { display: none; }
+
+        /* 原题图片区 */
+        .original-img-box {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            background: #eef2f5;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .original-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .img-switch-btns {
+            position: absolute;
+            left: 12px;
+            bottom: 12px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .switch-btn {
+            width: 24px;
+            height: 24px;
+            background: rgba(0, 0, 0, 0.4);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            border: none;
+        }
+
+        .switch-btn.active {
+            background: var(--primary-color);
+        }
+
+        /* 题目文字展示区 */
+        .ocr-display-section {
+            background: #f0f2f5;
+            padding: 12px;
+            border-radius: var(--border-radius);
+            margin-bottom: 16px;
+        }
+
+        .ocr-text {
+            font-size: 14px;
+            color: #444;
+            margin-bottom: 8px;
+        }
+
+        .tags-row {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .tag {
+            background: #e1eaff;
+            color: var(--primary-color);
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .ocr-footer {
+            font-size: 12px;
+            color: var(--text-light);
+            text-align: right;
+        }
+
+        /* 章节标题通用样式 */
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* 本题精讲区 */
+        .explanation-section {
+            background: #fff;
+            padding: 16px;
+            border-radius: var(--border-radius);
+            margin-bottom: 16px;
+        }
+
+        .step-item {
+            margin-bottom: 12px;
+        }
+
+        .step-label {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .step-content {
+            font-size: 14px;
+            color: var(--text-main);
+        }
+
+        /* 考点视频 */
+        .video-foldable {
+            margin-bottom: 16px;
+        }
+
+        .foldable-header {
+            background: #fff;
+            padding: 12px 16px;
+            border-radius: var(--border-radius);
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            border: 1px solid #eee;
+        }
+
+        .foldable-content {
+            display: none;
+            padding-top: 12px;
+            overflow-x: auto;
+            white-space: nowrap;
+            gap: 12px;
+        }
+
+        .foldable-content.show {
+            display: flex;
+        }
+
+        .video-card {
+            display: inline-block;
+            width: 150px;
+            flex-shrink: 0;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #eee;
+        }
+
+        .video-card img {
+            width: 100%;
+            height: 84px;
+            object-fit: cover;
+        }
+
+        .video-card .v-title {
+            padding: 6px;
+            font-size: 12px;
+            white-space: normal;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* 错因选择区 */
+        .reason-section {
+            background: #fff;
+            padding: 16px;
+            border-radius: var(--border-radius);
+            margin-bottom: 16px;
+        }
+
+        .reason-option {
+            display: flex;
+            align-items: center;
+            padding: 10px 12px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .reason-option.selected {
+            border-color: var(--primary-color);
+            background: #f0f7ff;
+            color: var(--primary-color);
+        }
+
+        .radio-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 1px solid #ccc;
+            margin-right: 10px;
+            position: relative;
+        }
+
+        .selected .radio-dot {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+        }
+
+        .selected .radio-dot::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #fff;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* AI错因分析区 */
+        .ai-analysis-section {
+            background: #fff;
+            padding: 16px;
+            border-radius: var(--border-radius);
+            margin-bottom: 16px;
+        }
+
+        .ai-card {
+            border-left: 4px solid var(--primary-color);
+            background: #f8fbff;
+            padding: 12px;
+            font-size: 14px;
+            color: #444;
+            margin-bottom: 12px;
+            word-break: break-all;
+            overflow-wrap: break-word;
+            white-space: normal;
+        }
+
+        .ai-btns {
+            display: flex;
+            gap: 12px;
+        }
+
+        .ai-btn {
+            flex: 1;
+            height: 36px;
+            border-radius: 18px;
+            border: 1px solid var(--primary-color);
+            background: #fff;
+            color: var(--primary-color);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        /* 举一反三入口 */
+        .practice-entry {
+            background: var(--primary-color);
+            color: #fff;
+            padding: 20px 16px;
+            border-radius: var(--border-radius);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+            margin-bottom: 20px;
+            text-decoration: none;
+            line-height: 1.8;
+        }
+
+        /* 底部操作栏 */
+        .bottom-bar {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 54px;
+            background: #fff;
+            border-top: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 8px;
+            z-index: 100;
+        }
+
+        .small-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 52px;
+            font-size: 9px;
+            color: var(--text-secondary);
+            gap: 1px;
+        }
+
+        .small-btn img {
+            width: 16px;
+            height: 16px;
+        }
+
+        .large-btn {
+            flex: 1;
+            height: 36px;
+            background: var(--primary-color);
+            color: #fff;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: bold;
+            gap: 6px;
+            border: none;
+        }
+
+    </style>
+</head>
+<body class="">
+<div class="app-container">
+<div class="nav-bar">
+<a href="index.html" style="display: flex; align-items: center; text-decoration: none;">
+<span class="back-icon">←</span>
+</a>
+<div class="title">AI讲解与错因分析</div>
+<img alt="Share" class="share-icon" src="https://modao.cc/agent-py/media/user_assets/2026-04-20/39786d0e93404f168d0fd7ccb47b62cd.png"/>
+</div>
+<div class="content">
+<!-- 原题图片区 -->
+<div class="original-img-box">
+<img alt="Math Problem Original Photo" id="problem-img" src="../参考图/错题封面.png"/>
+<div class="img-switch-btns">
+<button class="switch-btn active">①</button>
+<button class="switch-btn">②</button>
+<button class="switch-btn">③</button>
+</div>
+</div>
+<!-- 题目文字展示区 -->
+<div class="ocr-display-section">
+<div class="ocr-text">
+                5(6+1)(6²+1)(6⁴+1)(6⁸+1)(6¹⁶+1)+1
+            </div>
+<div class="tags-row">
+<span class="tag">初一</span>
+<span class="tag">代数</span>
+<span class="tag">平方差</span>
+</div>
+<div class="ocr-footer">识别有误？点击修正</div>
+</div>
+<!-- AI 讲解视频入口 -->
+<a href="video_player.html" style="display:block;margin:16px 0;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#2563eb,#3b82f6);box-shadow:0 6px 20px rgba(37,99,235,0.25);text-decoration:none;">
+  <div style="position:relative;">
+    <img src="../参考图/AI讲解视频封面.png" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;"/>
+    <span style="position:absolute;bottom:8px;right:10px;background:rgba(0,0,0,0.55);color:white;font-size:11px;padding:2px 7px;border-radius:10px;">4:02</span>
+  </div>
+  <div style="padding:8px 14px 10px;background:#dbeafe;">
+    <p style="color:#1d4ed8;font-size:11px;margin:0;">平方差大题 · 补全化差法 · 约4分钟</p>
+  </div>
+</a>
+<!-- AI错因分析区 -->
+<div class="ai-analysis-section">
+<div class="section-title">🤖 AI错因分析</div>
+<div class="ai-card">
+                基于你的答题痕迹，当你看到连续的(aⁿ+1)型因式相乘，没有立刻联想到平方差公式(a-b)(a+b)=a²-b²，缺乏对 “和因式相乘” 的题型敏感度和变形思路。
+            </div>
+<div class="ai-btns">
+<button class="ai-btn">问AI 💬</button>
+<button class="ai-btn">编辑错因 ✏️</button>
+</div>
+</div>
+<!-- 举一反三入口 -->
+<a class="practice-entry" href="practice.html">
+<span>💡 举一反三 · 老梦推题</span>
+<span>→</span>
+</a>
+</div>
+<!-- 底部操作栏 -->
+<div class="bottom-bar">
+<div class="small-btn">
+<img alt="Add" class="" src="https://modao.cc/agent-py/media/user_assets/2026-04-20/66ac6303edfe41bb8d0a0c17ad904e0f.png"/>
+<span>加入错题本</span>
+</div>
+<div class="small-btn" onclick="location.href='workbook.html'">
+<img alt="Book" class="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAA8UlEQVQ4jb2U0Y3DIAyG/TsdJN0knaTtAxFb3HULRB6uo2STsAh2H3pUXBqUckr7S0hgi4/fMjLRxkIpYYw5vQJomiY458Yi0FrbishUaezivf8mIuJ5JsbY5WdVPWdrzOJjFvtK8T/Avu8nAC0z7wFciYiGYbimxczhcZE5zGOLDpNEpK0s+xnovd+rahCRCUBXvkahlNhVO2A+0L2CxQergAAuzrlA99+w6HK1KbkSbL4vAnN9uimvAbfQe4FrTakG5vpvU56mjTHmBOAnnVX1vMI4Aui891gE0m/pRFTj8DG+igPWWtvFGFeh8wG7uW6eM4AMVmXb1QAAAABJRU5ErkJggg=="/>
+<span>我的错题本</span>
+</div>
+<div class="small-btn">
+<img alt="Tag" class="" src="https://modao.cc/agent-py/media/user_assets/2026-04-20/71c04434b68b4b868bf775b66f05e3e2.png"/>
+<span>标签</span>
+</div>
+<button class="large-btn" onclick="location.href='search.html'">
+<img alt="Camera" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAsElEQVQ4jb2S2wnDMAxFj0oH8SbNKO4m2STtJEkmcTa5/VHAce04UOgFg/XkSAh+lLUCkqbCtZrZ67SBpOjfBxCBvSD4W4AV2IDNzLa8uNRQNB8lpSIn7MFwcBwLh9Kf59/OdiBJwAwkSWMr94vAcbXvRFJ0e6wSVxrMklKFaL48gm+8q1aDFYiOHnyU6P7+DjLkXFMt/95CM7OnpLebx6NpUJRH0lPi5JSvaOlS/UUfUA8fY3b0KikAAAAASUVORK5CYII=" style="width: 20px; height: 20px; filter: invert(1);"/>
+            再拍一题
+        </button>
+</div>
+</div>
+<script>
+        // 视频展开折叠
+        function toggleVideos() {
+            const content = document.getElementById('video-content');
+            const headerText = document.querySelector('.foldable-header span:last-child');
+            if (content.classList.contains('show')) {
+                content.classList.remove('show');
+                headerText.innerText = '点击展开';
+            } else {
+                content.classList.add('show');
+                headerText.innerText = '点击收起';
+            }
+        }
+
+        // 错因选择
+        function selectReason(element) {
+            document.querySelectorAll('.reason-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            element.classList.add('selected');
+        }
+
+        // 模拟图片切换
+        document.querySelectorAll('.switch-btn').forEach((btn, index) => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.switch-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                // 实际项目中这里会更换 img 路径
+            });
+        });
+
+        // 打印日期信息确保反映当前时间
+        console.log("页面已于 2026-04-20 更新完成");
+    </script>
+</body></html>
